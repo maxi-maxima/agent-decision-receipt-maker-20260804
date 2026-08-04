@@ -1,0 +1,19 @@
+{
+  "goal": "upgrade dependency and verify tests",
+  "agent": "codex-cli",
+  "actions": [
+    "edited pyproject.toml",
+    "ran tests"
+  ],
+  "evidence": [
+    "git diff --check passed",
+    "pytest passed"
+  ],
+  "checks": [
+    "pytest -q"
+  ],
+  "risks": [
+    "dependency API changed"
+  ],
+  "mitigation": "pinned compatible minor version"
+}
