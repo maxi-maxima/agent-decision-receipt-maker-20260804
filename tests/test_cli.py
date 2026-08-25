@@ -12,6 +12,19 @@ sarif_data=json.loads(sarif)
 assert sarif_data['version']=='2.1.0'
 assert sarif_data['runs'][0]['invocations'][0]['executionSuccessful'] is True
 assert sarif_data['runs'][0]['results']==[]
+bundle=subprocess.check_output([sys.executable, str(root/'src'/'agent_decision_receipt_maker.py'), str(sample), str(root/'examples'/'risky-run.json')], text=True)
+bundle_data=json.loads(bundle)
+assert bundle_data['bundle_version']=='1.0'
+assert bundle_data['receipt_count']==2
+assert bundle_data['status']=='needs-human-review'
+assert bundle_data['status_counts']['ready-for-review']==1
+assert bundle_data['status_counts']['needs-human-review']==1
+bundle_md=subprocess.check_output([sys.executable, str(root/'src'/'agent_decision_receipt_maker.py'), str(sample), str(root/'examples'/'risky-run.json'), '--format','markdown'], text=True)
+assert '# Agent Decision Receipt Bundle' in bundle_md and 'Receipt 2' in bundle_md
+bundle_sarif=subprocess.check_output([sys.executable, str(root/'src'/'agent_decision_receipt_maker.py'), str(sample), str(root/'examples'/'risky-run.json'), '--format','sarif'], text=True)
+bundle_sarif_data=json.loads(bundle_sarif)
+assert bundle_sarif_data['runs'][0]['invocations'][0]['executionSuccessful'] is False
+assert {r['ruleId'] for r in bundle_sarif_data['runs'][0]['results']}=={'missing-evidence','missing-verification','risks-without-mitigation'}
 with tempfile.NamedTemporaryFile('w', encoding='utf-8', suffix='.json', delete=False) as f:
     json.dump({'goal':'investigate flaky run'}, f)
     missing_path=f.name

@@ -1,0 +1,10 @@
+{
+  "goal": "ship unattended database migration",
+  "agent": "codex-cli",
+  "actions": [
+    "edited migration"
+  ],
+  "risks": [
+    "rollback path is untested"
+  ]
+}

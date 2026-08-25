@@ -15,6 +15,8 @@ Agentic coding and operator CLIs are moving into daily engineering workflows; te
 ```bash
 python src/agent_decision_receipt_maker.py --help
 python src/agent_decision_receipt_maker.py examples/run.json
+python src/agent_decision_receipt_maker.py examples/run.json examples/risky-run.json --format markdown
+python src/agent_decision_receipt_maker.py examples/run.json --format sarif
 python tests/test_cli.py
 ```
 
@@ -26,10 +28,16 @@ python tests/test_cli.py
 python src/agent_decision_receipt_maker.py examples/run.json
 ```
 
+## SARIF 导出
+
+使用 `--format sarif` 可把收据缺口输出为 SARIF warning，便于 CI 或代码扫描类看板消费。
+
+## 多收据 bundle
+
+传入多个输入 JSON 文件时，会输出多 Agent / 多步骤运行的 bundle 汇总，包含 `receipt_count`、`status_counts`、每个子收据和 `bundle_sha256`。Markdown 与 SARIF 输出也会沿用 bundle 的总体状态。
+
 ## 路线图
 
-- Add SARIF export
-- Support receipt bundles for multi-agent runs
 - Optional signed receipts with local keys
 
 ## 许可证
